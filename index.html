@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undertale Mini</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="game">
+    <div class="top-bar">
+      <div class="stat"><span id="lv">LV 1</span></div>
+      <div class="stat"><span id="hp">HP 20/20</span></div>
+      <div class="stat"><span id="bossName">Boss</span> <span id="bossHp">HP 200/200</span></div>
+    </div>
+    <div id="settings" class="settings">
+      <label>LV
+        <input id="lvInput" type="number" min="1" max="20" value="1" />
+      </label>
+      <label>보스
+        <select id="bossSelect"></select>
+      </label>
+      <label>
+        <input id="invincibleToggle" type="checkbox" /> 무적
+      </label>
+    </div>
+    <div id="statusBar" class="status-bar"></div>
+
+    <div id="battleBox">
+      <canvas id="battleCanvas" width="480" height="300"></canvas>
+      <div id="attackOverlay" class="hidden">
+        <div class="attack-bar">
+          <div class="attack-zone"></div>
+          <div class="attack-cursor"></div>
+        </div>
+        <button id="attackConfirm">공격</button>
+      </div>
+    </div>
+
+    <div id="dialog" class="hidden"></div>
+
+    <div class="menu">
+      <button class="menu-btn" data-action="fight">전투</button>
+      <button class="menu-btn" data-action="act">행동</button>
+      <button class="menu-btn" data-action="item">아이템</button>
+      <button class="menu-btn" data-action="mercy">자비</button>
+    </div>
+
+    <div id="subMenu" class="hidden">
+      <div id="subTitle"></div>
+      <div id="subOptions"></div>
+      <button id="subBack">뒤로</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
